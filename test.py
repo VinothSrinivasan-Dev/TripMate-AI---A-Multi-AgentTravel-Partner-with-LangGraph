@@ -1,12 +1,12 @@
 from tools.tavily_tool import tavily_search
 from tools.flight_tool import search_flights
-
+from backend import run_travel_agent
 # res = tavily_search("Best Hotels in Sholinghur")
 
 # print(res)
 
-rs = search_flights("Plan a 7 days Korea trip from bangalore")
-print(rs)
+# rs = search_flights("Plan a 7 days Korea trip from bangalore")
+# print(rs)
 
 # import os
 # import requests
@@ -24,3 +24,10 @@ print(rs)
 
 # print("Status:", response.status_code)
 # print(response.json())
+
+
+user_input = input("Enter your travel query: ")
+response = run_travel_agent(user_input=user_input, thread_id="test_user")
+
+print("\nFInal Response:\n")
+print(response["answer"])
