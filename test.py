@@ -1,6 +1,8 @@
-from tools.tavily_tool import tavily_search
-from tools.flight_tool import search_flights
-from backend import run_travel_agent
+# from tools.tavily_tool import tavily_search
+# from tools.flight_tool import search_flights
+# from backend import run_travel_agent
+import asyncio
+from mcp_client import get_all_tools
 # res = tavily_search("Best Hotels in Sholinghur")
 
 # print(res)
@@ -26,8 +28,13 @@ from backend import run_travel_agent
 # print(response.json())
 
 
-user_input = input("Enter your travel query: ")
-response = run_travel_agent(user_input=user_input, thread_id="test_user")
+# user_input = input("Enter your travel query: ")
+# response = run_travel_agent(user_input=user_input, thread_id="test_user")
 
-print("\nFInal Response:\n")
-print(response["answer"])
+# print("\nFInal Response:\n")
+# print(response["answer"])
+
+
+# Mcp Client Test
+if __name__ == "__main__":
+    asyncio.run(get_all_tools())
